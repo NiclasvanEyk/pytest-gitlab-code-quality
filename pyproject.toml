@@ -21,7 +21,7 @@ classifiers = [
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = ["pytest>=5.0.0"]
+dependencies = ["pytest>=7.2.1"]
 
 [dependency-groups]
 dev = [

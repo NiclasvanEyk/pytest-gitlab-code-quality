@@ -12,11 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
-        pytest-version: ["5.*", "6.*", "7.*", "8.*", "9.*"]
-        include:
-          - python-version: "3.15"
-            pytest-version: "latest"
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
@@ -25,17 +21,18 @@ jobs:
         with:
           enable-cache: true
           version: "latest"
-      - name: Install Python and dependencies
+      - name: Install Python and the latest compatible pytest
         run: >-
-          uv sync --python-preference=only-managed --python=${{ matrix.python-version }}
-          ${{ matrix.pytest-version == 'latest' && '--upgrade-package pytest' || '--locked' }}
-      - name: Install specific pytest version
-        if: matrix.pytest-version != 'latest'
-        run: uv pip install pytest==${{ matrix.pytest-version }}
-      - name: Test
+          uv sync --python-preference=only-managed --python=${{ matrix.python-version }} --upgrade-package pytest
+      - name: Test with latest pytest
         run: |
-          uv run --frozen coverage run -m pytest
-          uv run --frozen coverage report
+          uv run --no-sync coverage run -m pytest
+          uv run --no-sync coverage report
+      - name: Test with minimum pytest
+        if: matrix.python-version == '3.11'
+        run: |
+          uv pip install 'pytest==7.2.1'
+          uv run --no-sync python -m pytest
 
   verify:
     runs-on: ubuntu-latest

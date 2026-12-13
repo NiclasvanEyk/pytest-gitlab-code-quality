@@ -205,7 +205,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pytest", specifier = ">=5.0.0" }]
+requires-dist = [{ name = "pytest", specifier = ">=7.2.1" }]
 
 [package.metadata.requires-dev]
 dev = [
