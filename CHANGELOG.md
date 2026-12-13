@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Support for Python 3.15.
 
+### Removed
+
+- Support for Python 3.9 and 3.10. The minimum supported Python version is now 3.11.
+- Support for pytest versions older than 7.2.1. to align with the previous Python language requirements (7.2.1 introduced support for Python 3.11).
+
 ## [0.3.1] - 2026-04-27
 
 ### Added

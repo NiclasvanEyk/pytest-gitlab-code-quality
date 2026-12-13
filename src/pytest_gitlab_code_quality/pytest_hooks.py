@@ -20,7 +20,7 @@ def pytest_configure(config: Config) -> None:
     if report_path is None:
         return
 
-    file = Path(str(report_path)).open("w")  # noqa: SIM115 - file is kept open for streaming, closed via pytest_unconfigure
+    file = Path(str(report_path)).open("w")  # ruff: ignore[open-file-without-context-manager] - file is kept open for streaming, closed via pytest_unconfigure
     recorder = ViolationRecorder(file)
     recorder.prepare()
     plugin = GitlabCodeQualityReportPlugin(recorder, config.rootpath)

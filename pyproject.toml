@@ -8,8 +8,6 @@ classifiers = [
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -22,14 +20,14 @@ classifiers = [
 ]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
-dependencies = ["pytest>=5.0.0"]
+requires-python = ">=3.11"
+dependencies = ["pytest>=7.2.1"]
 
 [dependency-groups]
 dev = [
     "coverage>=7.6.8",
-    "ruff>=0.8.0",
-    "ty>=0.0.1a27",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
 ]
 
 [project.urls]
@@ -85,4 +83,4 @@ select = [
   "FURB",
   "RUF",
 ]
-ignore = ["PT013", "S101"]
+ignore = ["pytest-incorrect-pytest-import", "assert"]
