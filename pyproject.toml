@@ -28,8 +28,8 @@ dependencies = ["pytest>=5.0.0"]
 [dependency-groups]
 dev = [
     "coverage>=7.6.8",
-    "ruff>=0.8.0",
-    "ty>=0.0.1a27",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
 ]
 
 [project.urls]
@@ -85,4 +85,4 @@ select = [
   "FURB",
   "RUF",
 ]
-ignore = ["PT013", "S101"]
+ignore = ["pytest-incorrect-pytest-import", "assert"]
