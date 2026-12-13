@@ -19,7 +19,7 @@ jobs:
             pytest-version: "9.*"
         include:
           - python-version: "3.15"
-            pytest-version: "locked"
+            pytest-version: "latest"
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
@@ -29,9 +29,11 @@ jobs:
           enable-cache: true
           version: "latest"
       - name: Install Python and dependencies
-        run: uv sync --locked --python-preference=only-managed --python=${{ matrix.python-version }}
+        run: >-
+          uv sync --python-preference=only-managed --python=${{ matrix.python-version }}
+          ${{ matrix.pytest-version == 'latest' && '--upgrade-package pytest' || '--locked' }}
       - name: Install specific pytest version
-        if: matrix.pytest-version != 'locked'
+        if: matrix.pytest-version != 'latest'
         run: uv pip install pytest==${{ matrix.pytest-version }}
       - name: Test
         run: |
