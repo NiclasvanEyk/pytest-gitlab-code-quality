@@ -75,3 +75,35 @@ def test_works_for_multiple_warnings(pytester: Pytester) -> None:
     assert warnings[1]["check_name"] == "PytestUserWarning"
     assert warnings[1]["location"]["path"] == "test_works_for_multiple_warnings.py"
     assert warnings[1]["location"]["lines"]["begin"] == 10
+
+
+def test_fingerprint_strategies(pytester: Pytester) -> None:
+    pytester.makepyfile(
+        test_example="""
+        import warnings
+
+        def test_warns():
+            for _ in range(2):
+                warnings.warn("beware!")
+    """
+    )
+
+    def run(*options: str) -> list[str]:
+        result = pytester.runpytest(
+            "-W",
+            "always",
+            "--gitlab-code-quality-report=pytest-warnings.json",
+            *options,
+        )
+        result.assert_outcomes(passed=1, warnings=2)
+        report = loads((pytester.path / "pytest-warnings.json").read_text())
+        return [warning["fingerprint"] for warning in report]
+
+    # Pin the fingerprint from the existing algorithm for this warning.
+    stable = ["50323385abada10a5125518c7538be80"] * 2
+    assert run() == stable
+    assert run("--gitlab-code-quality-fingerprint=stable") == stable
+
+    first_run = run("--gitlab-code-quality-fingerprint=random")
+    second_run = run("--gitlab-code-quality-fingerprint=random")
+    assert len(set(first_run + second_run)) == 4

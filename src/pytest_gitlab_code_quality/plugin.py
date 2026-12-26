@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from hashlib import md5
 from pathlib import Path
 from warnings import WarningMessage
 
 from pytest import Config
 
+from pytest_gitlab_code_quality.fingerprint import FingerprintFunction
 from pytest_gitlab_code_quality.recorder import ViolationRecorder
 from pytest_gitlab_code_quality.report import Lines, Location, Violation
 
@@ -19,9 +19,11 @@ class GitlabCodeQualityReportPlugin:
         self,
         recorder: ViolationRecorder,
         root: Path,
+        fingerprint: FingerprintFunction,
     ) -> None:
         self._recorder = recorder
         self._root = root
+        self._fingerprint = fingerprint
 
     def pytest_warning_recorded(
         self,
@@ -36,16 +38,10 @@ class GitlabCodeQualityReportPlugin:
 
         message = str(warning_message.message)
 
-        fingerprint = md5(usedforsecurity=False)
-        fingerprint.update(path.encode("utf-8"))
-        fingerprint.update(message.encode("utf-8"))
-        if nodeid:
-            fingerprint.update(nodeid.encode("utf-8"))
-
         violation = Violation(
             description=message,
             check_name=f"Pytest{warning_message.category.__name__}",
-            fingerprint=fingerprint.hexdigest(),
+            fingerprint=self._fingerprint(path, message, nodeid),
             severity="minor",
             location=Location(path=path, lines=Lines(begin=warning_message.lineno)),
         )
