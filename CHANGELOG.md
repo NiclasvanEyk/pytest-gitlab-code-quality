@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A `--gitlab-code-quality-fingerprint` option supporting `stable` (default) and `random` fingerprints.
 
+### Changed
+
+- Report generation is automatic in GitLab CI. In other environments, use `--gitlab-code-quality-report` to enable it.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

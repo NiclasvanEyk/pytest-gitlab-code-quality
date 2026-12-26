@@ -1,6 +1,7 @@
 from json import loads
 
-from pytest import ExitCode, Pytester
+import pytest
+from pytest import ExitCode, MonkeyPatch, Pytester
 
 
 def test_throws_if_called_without_file_path(pytester: Pytester) -> None:
@@ -10,13 +11,40 @@ def test_throws_if_called_without_file_path(pytester: Pytester) -> None:
     )
 
 
-def test_works_for_empty_tests(pytester: Pytester) -> None:
-    result = pytester.runpytest("--gitlab-code-quality-report", "pytest-warnings.json")
+def test_works_for_empty_tests(pytester: Pytester, monkeypatch: MonkeyPatch) -> None:
+    monkeypatch.setenv("GITLAB_CI", "true")
+    result = pytester.runpytest("--gitlab-code-quality-report", "custom.json")
     assert result.ret == ExitCode.NO_TESTS_COLLECTED
 
-    report_file = pytester.path / "pytest-warnings.json"
+    report_file = pytester.path / "custom.json"
     assert report_file.exists()
     assert loads(report_file.read_text()) == []
+    assert not (pytester.path / "pytest-warnings.json").exists()
+
+
+@pytest.mark.parametrize("variable", [None, "CI", "CI_JOB_ID", "GITLAB_CI"])
+def test_default_report_path(
+    pytester: Pytester, monkeypatch: MonkeyPatch, variable: str | None
+) -> None:
+    monkeypatch.delenv("GITLAB_CI", raising=False)
+    if variable is not None:
+        monkeypatch.setenv(variable, "" if variable == "GITLAB_CI" else "true")
+
+    pytester.makepyfile("""
+        import warnings
+
+        def test_warns():
+            warnings.warn("beware!")
+    """)
+    result = pytester.runpytest()
+    result.assert_outcomes(passed=1, warnings=1)
+
+    report_file = pytester.path / "pytest-warnings.json"
+    if variable == "GITLAB_CI":
+        report = loads(report_file.read_text())
+        assert [warning["description"] for warning in report] == ["beware!"]
+    else:
+        assert not report_file.exists()
 
 
 def test_works_for_manually_emitted_warning(pytester: Pytester) -> None:
