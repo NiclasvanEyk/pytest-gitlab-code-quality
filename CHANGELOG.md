@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-27
 
 ### Added
 
@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Report generation is automatic in GitLab CI. In other environments, use `--gitlab-code-quality-report` to enable it.
+- Running pytest in GitLab CI automatically writes `pytest-warnings.json`. To generate a report locally or in another CI environment, pass `--gitlab-code-quality-report=pytest-warnings.json`.
 
 ## [0.4.0] - 2026-12-13
 
