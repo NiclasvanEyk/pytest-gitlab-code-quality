@@ -16,18 +16,18 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
   "Topic :: Software Development :: Testing",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
 ]
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE.md"]
 requires-python = ">=3.11"
 dependencies = ["pytest>=7.2.1"]
 
 [dependency-groups]
 dev = [
-    "coverage>=7.6.8",
-    "ruff>=0.17.7",
-    "ty>=1.4.0",
+    "coverage>=7.18.1",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
 
 [project.urls]
@@ -42,7 +42,7 @@ Funding = "https://github.com/sponsors/NiclasvanEyk"
 pytest-gitlab-code-quality = "pytest_gitlab_code_quality.pytest_hooks"
 
 [build-system]
-requires = ["uv_build>=0.11.7,<0.12"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.coverage.run]
